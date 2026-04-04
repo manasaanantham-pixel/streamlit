@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Voting System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: 50px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            color: #333;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🗳️ E-Voting System</h2>
+
+    <p>Select your candidate:</p>
+
+    <button onclick="vote('Candidate A')">Vote for Candidate A</button>
+    <button onclick="vote('Candidate B')">Vote for Candidate B</button>
+    <button onclick="vote('Candidate C')">Vote for Candidate C</button>
+
+    <div class="result">
+        <h3>Results:</h3>
+        <p id="A">Candidate A: 0</p>
+        <p id="B">Candidate B: 0</p>
+        <p id="C">Candidate C: 0</p>
+    </div>
+</div>
+
+<script>
+    let votes = {
+        "Candidate A": 0,
+        "Candidate B": 0,
+        "Candidate C": 0
+    };
+
+    function vote(candidate) {
+        votes[candidate]++;
+        updateResults();
+        alert("You voted for " + candidate);
+    }
+
+    function updateResults() {
+        document.getElementById("A").innerText = "Candidate A: " + votes["Candidate A"];
+        document.getElementById("B").innerText = "Candidate B: " + votes["Candidate B"];
+        document.getElementById("C").innerText = "Candidate C: " + votes["Candidate C"];
+    }
+</script>
+
+</body>
+</html>

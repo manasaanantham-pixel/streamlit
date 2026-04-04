@@ -25,5 +25,6 @@ if submit:
     st.write("Name:", name)
     st.write("Age:", age)
     st.write("Gender:", gender)
+st.markdown("___")
 
     
